@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hireville — кабинет рекрутёра</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ebedff'/%3E%3Cpath d='M7 6h4v8h10V6h4v20h-4v-8H11v8H7V6Z' fill='%23303b77'/%3E%3Cpath d='m12.5 17.2 3.5 3.5 6.3-6.3' stroke='%23ebedff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25.3' cy='6.7' r='3.1' fill='%23df9b79'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#232840;--muted:#62697f;--blue:#4857a4;--blue-dark:#374689;--light:#eeeffb;--paper:#fff;--bg:#f7f6f2;--line:#e5e5ed;--nav:#262b49;--green:#28624c;--red:#893f48;--gold:#75520f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.52 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #687bd0;outline-offset:3px}button,select,input{min-height:36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.045em}h2{font-size:19px;letter-spacing:-.025em}h3{font-size:15px}small,.muted{color:var(--muted)}[hidden]{display:none!important}
+.top{background:var(--nav);color:#fff}.top-inner,main{max-width:1320px;margin:auto;padding:0 34px}.top-inner{display:flex;align-items:center;min-height:68px;gap:38px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:740;letter-spacing:-.045em;white-space:nowrap}.brand svg{background:#aeb8f3;color:#202645;border-radius:9px;padding:6px;width:34px;height:34px}.tabs{display:flex;align-self:stretch;gap:22px}.tab{background:transparent;border:0;border-bottom:2px solid transparent;color:#d2d6ea;padding:0 2px;font-weight:600;white-space:nowrap}.tab[aria-current]{border-color:#abb8fd;color:white}.tab:hover{color:#fff}.profile{margin-left:auto;display:flex;align-items:center;gap:8px;color:white;background:transparent;border:0;white-space:nowrap}.profile .avatar{background:#444c79;color:#fff}main{padding-top:29px;padding-bottom:54px}.heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}.heading p{margin-top:6px;color:var(--muted)}.work{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 9px #22284a04}.section-head,.toolbar,.table-foot,.settings-body,.result-head{padding:15px 17px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.cluster{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding-top:0}.toolbar input[type=search]{flex:1;min-width:160px}.toolbar.compact{padding-top:12px}.control, input[type=file]{max-width:100%;background:#fff;border:1px solid #d9dce8;border-radius:8px;padding:7px 10px}.control:disabled{background:#f4f4f8}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d9dce8;background:#fff;border-radius:8px;padding:7px 12px;font-weight:660;white-space:nowrap}.button svg,.link svg{width:16px;height:16px}.button:hover:not(:disabled){border-color:#929ec9;background:#f8f8fd}.primary{background:var(--blue);border-color:var(--blue);color:#fff}.primary:hover:not(:disabled){background:var(--blue-dark);border-color:var(--blue-dark)}.link{background:transparent;border:0;color:var(--blue-dark);font-weight:660;padding:3px 0}.link:hover{text-decoration:underline}.danger{color:var(--red)}.full{width:100%}.icon-btn{min-width:36px;padding:6px 8px}.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:5px;background:#eeeff8;color:#505681;font-size:12px;font-weight:650;white-space:nowrap}.good{color:var(--green);background:#e8f3ed}.warn{color:var(--gold);background:#fbf1d9}.bad{color:var(--red);background:#f8e9eb}.neutral{background:#f2f0ec;color:#605746}.dot:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.count{color:var(--blue-dark);font-size:13px;background:var(--light);padding:1px 7px;border-radius:20px;vertical-align:2px;margin-left:5px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:515px}th,td{padding:9px 13px;border-top:1px solid #ececf1}th{font-size:12px;color:#555d76;background:#f7f7fb;font-weight:650;white-space:nowrap}.checkcell{width:38px;padding-right:0}input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px;min-height:0;vertical-align:middle;cursor:pointer}.person{display:flex;align-items:center;gap:9px;white-space:nowrap}.avatar{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:9px;background:#e9ecfa;color:#45558f;font-size:11px;font-weight:760}.av1{background:#f2e9e0;color:#715746}.av2{background:#e5efe9;color:#456653}.av3{background:#ede8f6;color:#665087}tr.selected td{background:#f3f3ff}.table-foot{border-top:1px solid var(--line);padding-top:9px;padding-bottom:9px;font-size:12px}.table-foot .button{min-height:30px}.settings{border-color:#dcdef1}.settings-top{padding:17px;background:#ededfb;border-bottom:1px solid #e0e1f2}.settings-top select{display:block;width:100%;margin-top:8px;font-weight:660}.criteria{list-style:none;padding:0;margin:8px 0 0}.criteria li{padding:5px 0;display:flex;gap:8px;align-items:baseline}.criteria li:before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:#7988c2}.settings-bottom{border-top:1px solid var(--line);padding:13px 17px 17px}.mail{display:flex;align-items:center;gap:7px;font-size:13px;margin:9px 0 12px}.meta{font-size:12px;color:var(--muted)}.result{margin-top:18px;scroll-margin-top:12px}.result-head{background:#f1f1fb;border-bottom:1px solid #e6e6f3}.result-head p{margin-top:4px}.progress{height:7px;margin-top:12px;background:#dedff1;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);transition:width .2s}.empty{padding:32px 18px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}.rank{white-space:nowrap}.rank small{display:block}.status-btn{border:0;background:none;text-align:left;padding:0;min-height:30px}.status-btn:hover .badge{text-decoration:underline}.notice{position:fixed;bottom:18px;right:18px;max-width:min(420px,calc(100% - 36px));background:var(--nav);color:white;border-radius:10px;padding:12px 16px;box-shadow:0 7px 22px #23284031;z-index:5}
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;width:min(530px,calc(100% - 26px));color:var(--ink);box-shadow:0 15px 70px #282d4b35}dialog::backdrop{background:#22284065}.dialog-head,.dialog-body,.dialog-foot{padding:15px 19px}.dialog-head{border-bottom:1px solid var(--line);background:#f7f7fd}.dialog-foot{border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.dialog-body{display:grid;gap:11px}.field{display:grid;gap:4px;font-weight:630}.field input,.field textarea{font-weight:400;width:100%}.criterion-row{display:flex;gap:6px}.criterion-row input{flex:1;min-width:0}.cv-text{white-space:pre-wrap;background:#f7f7fb;border-radius:8px;padding:11px}.quote{border-left:3px solid #9ca8dd;background:#f6f6fc;padding:10px 13px;margin:0}.choice{display:flex;align-items:center;gap:7px}.inline-note{padding:9px 11px;background:#f2f2fb;border-radius:8px;color:#494f71}.archive-bar{display:flex;align-items:center;gap:7px}.segment{background:transparent;border:0;border-radius:7px;color:var(--muted);padding:6px 10px;font-weight:650}.segment[aria-pressed=true]{background:var(--light);color:var(--blue-dark)}
+@media(max-width:1040px){.top-inner{gap:21px}.tabs{gap:14px}.work{grid-template-columns:minmax(0,1fr) 282px}.profile span:last-child{display:none}}
+@media(max-width:760px){.top-inner,main{padding-left:15px;padding-right:15px}.top-inner{flex-wrap:wrap;gap:8px;padding-top:8px}.tabs{width:100%;order:3;overflow:auto;gap:17px}.tab{padding:8px 0}.work{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column}main{padding-top:20px}.settings{grid-row:1}.section-head,.toolbar,.result-head{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.account-layout{display:grid;grid-template-columns:minmax(0,680px) minmax(220px,300px);align-items:start;gap:17px}.stack{display:grid;gap:15px}.card-body{padding:16px 17px;display:grid;gap:13px}.card-footer{border-top:1px solid var(--line);padding:12px 17px}.profile-sheet{padding:17px;background:#edeeFA;border-bottom:1px solid #e0e1f2}.profile-sheet .avatar{width:43px;height:43px;background:var(--nav);color:#fff;font-size:15px}.profile-sheet .cluster{gap:12px}.login-wrap{max-width:440px;margin:7vh auto 0}.label-note{display:block;margin-top:4px;color:var(--muted);font-size:12px;font-weight:400}.form-error{color:var(--red);font-size:13px}.hh-mark{background:#f6e7e8;color:#92383f}.connection{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:7px}.connection .row{align-items:flex-start}.actions-end{justify-content:flex-end}.file-chip{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;background:#f6f6fb;border-radius:6px}.section-head .meta{margin-top:4px}.auth-help{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.field:has(input[aria-invalid=true]) input{border-color:#a95158}@media(max-width:760px){.account-layout{grid-template-columns:1fr}.login-wrap{margin-top:4vh}}
+.account-menu{position:relative;margin-left:auto}.account-menu .profile{border:1px solid transparent;border-radius:8px;padding:4px 6px;margin-left:0}.account-menu .profile:hover,.account-menu .profile[aria-expanded=true]{background:#353b60;border-color:#4b537e}.account-menu .chevron{width:14px;height:14px;color:#cfd5ee}.account-popover{position:absolute;z-index:10;right:0;top:calc(100% + 9px);width:218px;padding:5px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:11px;box-shadow:0 9px 28px #20254424}.account-popover button{display:flex;align-items:center;width:100%;padding:8px 10px;text-align:left;border:0;border-radius:6px;background:transparent;font-weight:620}.account-popover button:hover,.account-popover button[aria-current=page]{background:var(--light);color:var(--blue-dark)}.account-popover .sign-out{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 6px 6px;color:var(--red)}@media(max-width:760px){.account-popover{top:calc(100% + 4px)}}
+.filter-bar{padding:0 17px 11px}.filter-drawer{margin:0 17px 13px;padding:11px;background:#f7f7fd;border:1px solid var(--line);border-radius:9px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px 10px}.filter-drawer label{display:grid;gap:3px;font-size:12px;font-weight:650;min-width:0}.filter-drawer .control{width:100%;font-weight:400}.filter-range{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr));gap:5px}.filter-drawer .filter-group{grid-column:span 2;min-width:0}.sort-header{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:1px 0;min-height:25px;text-align:left;color:inherit;font-weight:inherit;white-space:normal}.sort-header:hover{color:var(--blue-dark)}.sort-glyph{color:#7b839e;font-size:12px;flex:none}th[aria-sort] .sort-glyph{color:var(--blue-dark)}@media(max-width:500px){.filter-drawer .filter-group{grid-column:auto}}
+.brand,.auth-wordmark,.intro-wordmark{font-family:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.065em;font-weight:700}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.brand .hire-mark{width:35px;height:35px;padding:5px;border-radius:10px;background:#e9ebff;color:#303b77}
+.hire-mark{display:inline-block;vertical-align:middle;flex:none}.hire-mark .seal{fill:#df9b79}
+.auth-page{min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#414978 0%,transparent 48%),radial-gradient(ellipse at 92% 85%,#3e3249 0%,transparent 48%),#20243f}
+.auth-page #top{display:none}.auth-page #app{min-height:100vh;max-width:none;padding:32px 17px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
+.auth-page #app:before,.auth-page #app:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(1070px,145vw);height:min(1070px,145vw);border-radius:50%;border:1px solid #cdd2ff22;left:50%;top:38%;transform:translate(-50%,-50%);box-shadow:0 0 0 52px #dadfff0b,0 0 0 104px #dadfff09}
+.auth-page #app:after{width:min(760px,133vw);height:min(760px,133vw);transform:translate(-50%,-50%) rotate(-25deg) scaleX(1.32);box-shadow:none;border-color:#e5a9892c}
+.auth-wrap{width:min(100%,422px);margin:auto}
+.auth-brand{display:flex;flex-direction:column;align-items:center;color:#f8f3ee;margin:0 0 20px;text-align:center}
+.auth-brand .hire-mark{width:55px;height:55px;padding:7px;border:1px solid #dfe1ff64;border-radius:16px;background:#ebedff;color:#303b77;box-shadow:0 8px 25px #11132938}
+.auth-wordmark{line-height:1;font-size:48px;margin-top:9px;font-weight:680}.auth-brand p{color:#d9def4;margin-top:4px;font-size:13px}
+.auth-card{background:#fffdfa;border:1px solid #ffffffba;border-radius:17px;box-shadow:0 22px 58px #1113295c;overflow:hidden}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eeedf3;border:1px solid #e8e6ee;border-radius:9px;padding:3px;margin:17px 22px 0}
+.auth-tab{min-height:35px;border:0;background:transparent;border-radius:6px;font-weight:650;color:#5b6177}.auth-tab[aria-pressed=true]{background:#fff;color:#303b77;box-shadow:0 1px 4px #1f294717}
+.auth-inner{padding:17px 22px 21px;display:grid;gap:10px}.auth-inner h1{font-size:25px;line-height:1.1;letter-spacing:-.045em}.auth-inner .field{gap:4px}.auth-inner .control{min-height:40px;background:#fff}.auth-inner .primary{width:100%;min-height:41px;margin-top:2px}.auth-inner p{color:var(--muted)}.auth-inner p.form-error{color:var(--red)}
+.auth-password{display:flex;position:relative}.auth-password input{padding-right:84px}.auth-password button{position:absolute;right:6px;top:1px;bottom:1px;min-height:0;padding:0 5px;background:none;border:0;color:var(--blue-dark);font-size:12px;font-weight:650}
+.auth-bottom{display:flex;justify-content:center;margin-top:9px}.auth-bottom .link{color:#e3e5fc}.auth-help .link{min-height:28px}
+.intro-screen{position:fixed;inset:0;z-index:20;width:100%;height:100%;border:0;padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#3c4777 0%,#252c4d 43%,#1c2038 100%);color:#fff8f0;cursor:pointer;animation:intro-away 1.82s both;overflow:hidden}
+.intro-screen::before{content:"";position:absolute;width:min(640px,124vw);aspect-ratio:1;border-radius:50%;border:1px solid #d7daff38;box-shadow:0 0 0 36px #aebaff0b,0 0 0 72px #aebaff08;animation:intro-ring 1.82s both}
+.intro-lockup{position:relative;display:grid;justify-items:center;gap:10px;animation:intro-brand 1.82s both}
+.intro-lockup .hire-mark{width:68px;height:68px;border-radius:19px;padding:9px;background:#eeefff;color:#303b77}
+.intro-wordmark{font-size:clamp(52px,11vw,84px);line-height:1}
+@keyframes intro-brand{0%{opacity:0;transform:translateY(12px) scale(.96)}27%,80%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-7px) scale(1.02)}}
+@keyframes intro-ring{0%{opacity:0;transform:scale(.74)}35%,70%{opacity:1}100%{opacity:0;transform:scale(1.08)}}
+@keyframes intro-away{0%,79%{opacity:1}100%{opacity:0}}
+@media(max-width:460px){.auth-page #app{padding:20px 14px}.auth-brand{margin-bottom:13px}.auth-wordmark{font-size:41px}.auth-inner{padding:15px 16px 17px}.auth-tabs{margin:13px 16px 0}}
+@media(prefers-reduced-motion:reduce){.intro-screen{display:none}}
+</style>
+</head>
+<body class="auth-page">
+<header class="top" id="top"></header>
+<main id="app"></main>
+<button type="button" class="intro-screen" id="intro-screen" data-action="skip-intro" aria-label="Пропустить заставку" hidden></button>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const icons={logo:'<path d="M4 6h16M8 12h12m-8 6h8"/><path d="m4 14 2 2 4-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',upload:'<path d="M12 16V4m-4 4 4-4 4 4M5 15v5h14v-5"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12 4 4L19 6"/>'};
+const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
+const hireMark='<svg class="hire-mark" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M7 6h4v8h10V6h4v20h-4v-8H11v8H7V6Z" fill="currentColor"/><path d="M12.5 17.2 16 20.7l6.3-6.3" stroke="#EBEDFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="seal" cx="25.3" cy="6.7" r="3.1"/></svg>';
+const sessionKey='hireville-preview-signed-in';
+function sessionValue(key){try{return sessionStorage.getItem(key)}catch{return null}}
+function setSessionValue(key,value){try{if(value===null)sessionStorage.removeItem(key);else sessionStorage.setItem(key,value)}catch{}}
+const categories=['Подтверждено','Недостаточно данных','Не соответствует'];
+const tones=['good','warn','bad'];
+const tabs={home:'Главная',resumes:'Резюме',jobs:'Вакансии',accepted:'Принятые кандидаты',history:'История проверок'};
+const cv=[
+ ['Анна Соколова','Java-разработчик','PDF',['Три года коммерческой разработки на Java в банке.','Разрабатывала REST API на Spring Boot.','Настраивала индексы в PostgreSQL.']],
+ ['Данияр Юсупов','Java-разработчик','Тестовые отклики',['Общий коммерческий опыт с Java — один год.','Поддерживал сервисы на Spring Boot.','Работал с миграциями PostgreSQL.']],
+ ['Мария Волкова','Backend-разработчик','DOCX',['Четыре года занималась коммерческой разработкой на Java.','Разрабатывала сервисы на Spring Boot.','Писала SQL-запросы для отчётности.']],
+ ['Артём Ли','Аналитик данных','PDF',['Писал SQL-запросы для отчётности.','Использовал Python для подготовки данных.']],
+ ['Камилла Омарова','QA-инженер','Тестовые отклики',['Выполняла ручное тестирование веб-приложений.','Проверяла REST API в Postman.']],
+ ['Илья Сафин','Backend-разработчик','PDF',['Два года коммерческой разработки на Java.','Участвовал в разработке Spring Boot.','Использовал PostgreSQL в сервисе оплаты.']],
+ ['София Ким','Аналитик данных','DOCX',['Настраивала отчёты.','Писала SQL-запросы для витрин.']],
+ ['Руслан Ахметов','QA-инженер','PDF',['Выполнял ручное тестирование.','Опыта тестирования API пока нет.']],
+ ['Дарья Лебедева','Java-разработчик','DOCX',['Работала с Spring Boot.','Знакома с Java, продолжительность работы не указана.']],
+ ['Олег Нуров','Backend-разработчик','PDF',['Коммерческой разработки на Java пока не было.','Использовал PostgreSQL в учебном проекте.']],
+ ['Елена Пак','Аналитик данных','Тестовые отклики',['Строила отчёты с SQL.','Автоматизировала обработку выгрузок на Python.']],
+ ['Михаил Орлов','Java-разработчик','PDF',['Шесть лет коммерческой разработки на Java.','Разрабатывал сервисы на Spring Boot.']],
+ ['Алина Садыкова','QA-инженер','DOCX',['Проверяла REST API.','Поддерживала тестовую документацию.']],
+ ['Тимур Алимов','Backend-разработчик','PDF',['Разрабатывал сервисы в течение трёх лет на Java.','Поддерживал кластер PostgreSQL.']],
+ ['scan.pdf','Текст не извлечён','PDF',[]]
+];
+const initial={
+ resumes:cv.map(([name,role,source,lines],i)=>({id:i+1,name,role,source:source==='Тестовые отклики'?'HH':'MANUAL',lines,readable:!!lines.length,date:i<4?'2026-12-05':'2026-12-04'})),
+ jobs:[{id:1,name:'Java-разработчик',criteria:['Коммерческий опыт с Java от 2 лет','Опыт со Spring Boot','Опыт с PostgreSQL'],archived:false},{id:2,name:'Аналитик данных',criteria:['Умение писать SQL-запросы','Опыт работы с Python'],archived:false},{id:3,name:'QA-инженер',criteria:['Опыт ручного тестирования','Опыт тестирования API'],archived:false},{id:4,name:'Frontend-разработчик',criteria:['Опыт разработки на React'],archived:true}],
+ runs:[{id:101,job:1,name:'Java-разработчик',criteria:['Коммерческий опыт с Java от 2 лет','Опыт со Spring Boot','Опыт с PostgreSQL'],ids:[1,2,3,6],done:[1,2,3,6],failed:[],date:'2026-12-05T09:42:00',status:'done',email:false},{id:102,job:2,name:'Аналитик данных',criteria:['Умение писать SQL-запросы'],ids:[4,7,11],done:[4,7],failed:[11],date:'2026-12-04T14:20:00',status:'partial',email:false},{id:103,job:3,name:'QA-инженер',criteria:['Опыт ручного тестирования','Опыт тестирования API'],ids:[5,8,13],done:[5,8,13],failed:[],date:'2026-12-03T10:05:00',status:'done',email:false}],
+ accepted:[{resume:1,job:1,date:'2026-12-05T10:25:00'},{resume:5,job:3,date:'2026-12-04T13:10:00'}],
+ profile:{name:'Анна Ким',email:'anna.kim@example.test'},hh:{connected:false,sources:[]}
+};
+const key='podbor-ui-v1';
+let data;
+try{data=JSON.parse(localStorage.getItem(key))||structuredClone(initial)}catch{data=structuredClone(initial)}
+for(const r of data.runs)if(r.status==='running'){r.failed=r.ids.filter(id=>!r.done.includes(id));r.status='partial'}
+data.resumes.forEach(r=>{if(r.source==='Тестовые отклики')r.source='HH';else if(r.source==='PDF'||r.source==='DOCX')r.source='MANUAL'});
+data.profile??=structuredClone(initial.profile);
+data.hh??={connected:false,sources:[]};
+let view='home',chosenJob=data.jobs.find(j=>!j.archived)?.id,selected=new Set(),active=null,opened=null,archived=false,authView=sessionValue(sessionKey)?'':'login';
+const lists={home:{q:'',page:0},resumes:{q:'',page:0},accepted:{q:'',page:0},history:{q:'',page:0}};
+const gridStates=new Map();
+const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
+const norm=value=>String(value??'').trim().toLocaleLowerCase('ru').replaceAll('ё','е');
+const option=(value,label)=>[value,label];
+const col=(key,label,value,type='text',options=[])=>({key,label,value,type,options});
+const sourceOptions=[option('MANUAL','Ручная загрузка'),option('HH','HH')];
+const fileOptions=[option('1','Готово'),option('0','Нет текста')];
+const runOptions=[option('running','В процессе'),option('partial','Требует повтора'),option('done','Завершена')];
+function gridState(scope,defaultSort=''){
+ if(!gridStates.has(scope))gridStates.set(scope,{values:{},open:false,sort:defaultSort,desc:false});
+ return gridStates.get(scope);
+}
+function matchesField(row,column,values){
+ const value=column.value(row);
+ if(column.type==='date'||column.type==='number'){
+  const from=values[column.key+'-from'],to=values[column.key+'-to'];
+  if(!from&&!to)return true;
+  const current=column.type==='date'?(value?.includes('T')?new Date(value).toLocaleDateString('sv-SE'):String(value||'')):Number(value);
+  return current!==''&&(!from||current>=(column.type==='date'?from:Number(from)))&&(!to||current<=(column.type==='date'?to:Number(to)));
+ }
+ const term=values[column.key];
+ return !term||(column.type==='select'?String(column.filterValue?column.filterValue(row):value)===term:norm(value).includes(norm(term)));
+}
+function gridRows(scope,rows,columns,defaultSort=''){
+ const state=gridState(scope,defaultSort);
+ const sorter=columns.find(column=>column.key===state.sort);
+ const result=rows.filter(row=>columns.every(column=>matchesField(row,column,state.values)));
+ if(sorter){
+  const compare=(a,b)=>sorter.type==='date'?new Date(a)-new Date(b):typeof a==='number'&&typeof b==='number'?a-b:collator.compare(a??'',b??'');
+  result.sort((a,b)=>(state.desc?-1:1)*compare(sorter.value(a),sorter.value(b)));
+ }
+ return result;
+}
+function gridControls(scope,columns,defaultSort=''){
+ const state=gridState(scope,defaultSort), count=columns.filter(c=>[c.key,c.key+'-from',c.key+'-to'].some(k=>state.values[k])).length;
+ const attributes=key=>'data-field="grid-value" data-id="'+scope+':'+key+'"';
+ const fields=columns.map(c=>{
+  if(c.type==='number'||c.type==='date'){
+   const input=(bound,label)=>'<input class="control" type="'+c.type+'" '+(c.type==='number'?'min="0" step="1" placeholder="'+label+'" ':'')+'aria-label="'+esc(c.label+' · '+label)+'" '+attributes(c.key+'-'+bound)+' value="'+esc(state.values[c.key+'-'+bound])+'">';
+   return '<div class="filter-group"><div class="meta">'+esc(c.label)+'</div><div class="filter-range"><label>'+ (c.type==='date'?'С':'От')+input('from','От')+'</label><label>'+(c.type==='date'?'По':'До')+input('to','До')+'</label></div></div>';
+  }
+  const input=c.type==='select'?'<select class="control" '+attributes(c.key)+'><option value="">Все</option>'+c.options.map(([v,l])=>'<option value="'+esc(v)+'"'+(state.values[c.key]===String(v)?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>':
+   '<input class="control" type="search" '+attributes(c.key)+' value="'+esc(state.values[c.key])+'">';
+  return '<label>'+esc(c.label)+input+'</label>';
+ }).join('');
+ return '<div class="filter-bar row"><div class="cluster">'+btn('Фильтры'+(count?' · '+count:''),'grid-toggle',{id:scope,extra:'aria-expanded="'+state.open+'" aria-controls="filters-'+scope+'"'})+(count?btn('Сбросить фильтры','grid-reset',{id:scope,cls:'link'}):'')+'</div></div>'+
+ '<div class="filter-drawer" id="filters-'+scope+'"'+(state.open?'':' hidden')+'>'+fields+'</div>';
+}
+function sortableTable(scope,columns,body,defaultSort=''){
+ const state=gridState(scope,defaultSort);
+ const headers=columns.map(c=>{
+  if(typeof c==='string')return '<th scope="col">'+c+'</th>';
+  const active=state.sort===c.key;
+  return '<th scope="col"'+(active?' aria-sort="'+(state.desc?'descending':'ascending')+'"':'')+'><button type="button" class="sort-header" data-action="grid-sort" data-id="'+scope+':'+c.key+'" title="Сортировать по полю «'+esc(c.label)+'»">'+esc(c.label)+'<span class="sort-glyph" aria-hidden="true">'+(active?(state.desc?'↓':'↑'):'↕')+'</span></button></th>';
+ }).join('');
+ return '<div class="scroll"><table><thead><tr>'+headers+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+const limit=20;
+let notificationTimer, modalAction;
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
+function notify(message){const box=$('notice');box.textContent=message;box.hidden=false;clearTimeout(notificationTimer);notificationTimer=setTimeout(()=>box.hidden=true,4000)}
+const findCv=id=>data.resumes.find(r=>r.id===id);
+const findJob=id=>data.jobs.find(j=>j.id===id);
+const findRun=id=>data.runs.find(r=>r.id===id);
+const date=(value,time=false)=>new Intl.DateTimeFormat('ru-RU',time?{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'long'}).format(new Date(value));
+const badge=(label,tone='',dot=false)=>'<span class="badge '+tone+(dot?' dot':'')+'">'+esc(label)+'</span>';
+const sourceTag=source=>badge(source==='HH'?'HH':'Ручная загрузка',source==='HH'?'hh-mark':'');
+const btn=(label,action,{cls='button',id='',disabled=false,glyph='',extra=''}={})=>'<button type="button" class="'+cls+'" data-action="'+action+'"'+(id===''?'':' data-id="'+id+'"')+(disabled?' disabled':'')+' '+extra+'>'+(glyph?icon(glyph):'')+esc(label)+'</button>';
+const select=(label,field,options,current)=>'<select class="control" aria-label="'+esc(label)+'" data-field="'+field+'">'+options.map(([value,name])=>'<option value="'+esc(value)+'"'+(String(value)===String(current)?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>';
+const search=(placeholder,field,value)=>'<input type="search" class="control" data-field="'+field+'" aria-label="'+esc(placeholder)+'" placeholder="'+esc(placeholder)+'" value="'+esc(value)+'">';
+const empty=(title,detail)=>'<div class="empty"><strong>'+esc(title)+'</strong><span>'+esc(detail)+'</span></div>';
+const heading=(title,description,actions='')=>'<div class="heading"><div><h1 tabindex="-1">'+esc(title)+'</h1><p>'+esc(description)+'</p></div><div class="cluster">'+actions+'</div></div>';
+const initials=name=>name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const person=r=>'<span class="person"><span class="avatar av'+r.id%4+'" aria-hidden="true">'+esc(initials(r.name))+'</span>'+btn(r.name,'cv',{cls:'link',id:r.id})+'</span>';
+const status=r=>r.status==='done'?badge('Завершена','good',true):r.status==='running'?badge('В процессе','',true):badge('Требует повтора','warn',true);
+function pagination(list,count,size){
+ const pages=Math.max(1,Math.ceil(count/size));
+ const page=Math.min(list.page,pages-1);
+ return '<div class="table-foot row"><span class="muted">'+(count?(page*size+1)+'–'+Math.min(count,(page+1)*size)+' из '+count:'0 записей')+'</span><div class="cluster">'+btn('','prev',{cls:'button icon-btn',glyph:'back',disabled:page===0,extra:'aria-label="Предыдущая страница"'})+btn('','next',{cls:'button icon-btn',glyph:'arrow',disabled:page>=pages-1,extra:'aria-label="Следующая страница"'})+'</div></div>';
+}
+function buildTop(){
+ const account='<div class="account-menu"><button type="button" class="profile" id="account-trigger" data-action="account-toggle" aria-label="Меню аккаунта" aria-controls="account-popover" aria-expanded="false"><span class="avatar">'+esc(initials(data.profile.name))+'</span><span>'+esc(data.profile.name)+'</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
+ '<div class="account-popover" id="account-popover" hidden>'+btn('Профиль','profile',{cls:'account-action',extra:view==='profile'?'aria-current="page"':''})+btn('Настройки','settings',{cls:'account-action',extra:view==='settings'?'aria-current="page"':''})+btn('Выход','sign-out',{cls:'account-action sign-out'})+'</div></div>';
+ $('top').innerHTML='<div class="top-inner"><div class="brand">'+hireMark+'Hireville</div>'+(authView?'':'<nav class="tabs" aria-label="Главное меню">'+Object.entries(tabs).map(([id,text])=>btn(text,'tab',{cls:'tab',id,extra:view===id?'aria-current="page"':''})).join('')+'</nav>'+account)+'</div>';
+}
+function showAccountMenu(open,restoreFocus=false){
+ const trigger=$('account-trigger'),popover=$('account-popover');
+ if(!trigger||!popover)return;
+ trigger.setAttribute('aria-expanded',String(open));
+ popover.hidden=!open;
+ if(restoreFocus)trigger.focus();
+}
+function candidateList(){
+ const list=lists[view], home=view==='home';
+ const columns=[col('name','Кандидат',r=>r.name),col('role','Должность',r=>r.role),col('source','Источник',r=>r.source,'select',sourceOptions),col('date','Добавлено',r=>r.date,'date'),col('file','Проверка файла',r=>+r.readable,'select',fileOptions)];
+ const all=gridRows(view,data.resumes.filter(r=>norm(r.name+' '+r.role).includes(norm(list.q))),columns);
+ const size=home?7:10;
+ list.page=Math.min(list.page,Math.max(0,Math.ceil(all.length/size)-1));
+ const page=all.slice(list.page*size,(list.page+1)*size);
+ const body=page.map(r=>'<tr'+(home&&selected.has(r.id)?' class="selected"':'')+'>'+(home?'<td class="checkcell"><input type="checkbox" data-field="pick" data-id="'+r.id+'" aria-label="Выбрать '+esc(r.name)+'" '+(selected.has(r.id)?'checked ':'')+(!r.readable?'disabled':'')+'></td>':'')+'<td>'+person(r)+'</td><td>'+esc(r.role)+'</td><td>'+sourceTag(r.source)+'</td><td class="rank">'+date(r.date)+'</td><td>'+(home&&r.readable?'':badge(r.readable?'Готово':'Нет текста',r.readable?'good':'warn',true))+'</td>'+(home?'':'<td>'+btn('Удалить','remove-cv',{cls:'link danger',id:r.id})+'</td>')+'</tr>').join('');
+ const headers=home?['<input id="select-page" type="checkbox" data-field="pick-page" aria-label="Выбрать доступные резюме на странице">',...columns]:[...columns,'Действия'];
+ return {page,markup:'<div class="toolbar '+(home?'':'compact')+'">'+search('Имя или должность','cv-q',list.q)+'</div>'+gridControls(view,columns)+(body?sortableTable(view,headers,body):empty(data.resumes.length?'Резюме не найдены':'Пока нет резюме',data.resumes.length?'Измените запрос или сбросьте фильтры.':'Добавьте файл PDF или DOCX, чтобы начать подбор.'))+pagination(list,all.length,size)};
+}
+function renderHome(){
+ const job=findJob(chosenJob), available=data.jobs.filter(j=>!j.archived), run=findRun(active);
+ const list=candidateList();
+ $('app').innerHTML=heading('Проверка резюме','Отметьте резюме, выберите вакансию и запустите проверку.')+
+ '<div class="work"><section class="card"><div class="section-head row"><h2>Резюме <span class="count">'+data.resumes.length+'</span></h2>'+btn('Добавить файлы','upload',{cls:'link',glyph:'plus'})+'</div>'+list.markup+'</section>'+
+ '<section class="card settings"><div class="settings-top"><h2>Вакансия</h2>'+select('Вакансия','job',[['','Выберите вакансию'],...available.map(j=>[j.id,j.name])],job&&!job.archived?job.id:'')+'</div>'+
+ '<div class="settings-body"><div class="row"><h2>Критерии</h2>'+(job?btn('Изменить','edit-job',{id:job.id,cls:'link'}):btn('Создать вакансию','new-job',{cls:'link'}))+'</div>'+
+ (job?'<ul class="criteria">'+job.criteria.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>':'<p class="muted">Выберите вакансию, чтобы увидеть её условия.</p>')+'</div>'+
+ '<div class="settings-bottom"><div class="row"><strong aria-live="polite">Выбрано '+selected.size+' из '+limit+'</strong>'+(selected.size?btn('Сбросить','clear',{cls:'link'}):'')+'</div><label class="mail"><input id="email" type="checkbox" data-field="email" '+(email?'checked':'')+'> Сообщить на почту о завершении</label>'+
+ btn(data.runs.some(r=>r.status==='running')?'Проверка выполняется':'Запустить проверку','launch',{cls:'button primary full',glyph:'arrow',disabled:!job||job.archived||!selected.size||data.runs.some(r=>r.status==='running')})+'</div></section></div>'+
+ (run?renderResult(run):'');
+ const check=$('select-page'), ready=list.page.filter(r=>r.readable);
+ if(check){const count=ready.filter(r=>selected.has(r.id)).length;check.disabled=!ready.length;check.checked=!!ready.length&&count===ready.length;check.indeterminate=count>0&&count<ready.length}
+}
+let email=false;
+function renderResumes(){
+ $('app').innerHTML=heading('Резюме','Общий список резюме из файлов и откликов HH.',btn('Импорт из HH','import')+btn('Добавить файлы','upload',{cls:'button primary',glyph:'upload'}))+'<section class="card">'+candidateList().markup+'</section>';
+}
+function renderJobs(){
+ const columns=[col('name','Вакансия',j=>j.name),col('criteria','Критерии',j=>j.criteria.join(' · ')),col('count','Количество критериев',j=>j.criteria.length,'number')];
+ if(archived===null)columns.push(col('state','Статус',j=>+j.archived,'select',[option('0','Активна'),option('1','В архиве')]));
+ const scope=archived===null?'jobs-all':archived?'jobs-archive':'jobs-active', available=data.jobs.filter(j=>archived===null||j.archived===archived);
+ const all=gridRows(scope,available,columns);
+ const rows=all.map(j=>'<tr><td><strong>'+esc(j.name)+'</strong></td><td>'+j.criteria.map(c=>badge(c)).join(' ')+'</td><td>'+j.criteria.length+'</td>'+(archived===null?'<td>'+badge(j.archived?'В архиве':'Активна',j.archived?'neutral':'good')+'</td>':'')+'<td><div class="cluster">'+btn('Изменить','edit-job',{id:j.id,cls:'link'})+btn(j.archived?'Восстановить':'Архивировать','archive',{id:j.id,cls:'link'})+'</div></td></tr>').join('');
+ $('app').innerHTML=heading('Вакансии','Сохранённые наборы условий для проверки.',btn('Добавить вакансию','new-job',{cls:'button primary',glyph:'plus'}))+'<section class="card"><div class="section-head archive-bar">'+btn('Активные','active-jobs',{cls:'segment',extra:'aria-pressed="'+(archived===false)+'"'})+btn('Архив','archived-jobs',{cls:'segment',extra:'aria-pressed="'+(archived===true)+'"'})+btn('Все','all-jobs',{cls:'segment',extra:'aria-pressed="'+(archived===null)+'"'})+'</div>'+gridControls(scope,columns)+(rows?sortableTable(scope,[...columns,'Действия'],rows):empty(available.length?'Вакансии не найдены':archived?'Архив пуст':'Вакансий пока нет',available.length?'Измените фильтры.':archived?'Закрытые вакансии появятся здесь.':'Создайте вакансию с одним или несколькими условиями.'))+'</section>';
+}
+function renderAccepted(){
+ const list=lists.accepted;
+ const jobColumn={...col('job','Вакансия',a=>findJob(a.job)?.name,'select',data.jobs.map(j=>option(j.id,j.name))),filterValue:a=>a.job};
+ const columns=[col('name','Кандидат',a=>findCv(a.resume)?.name),jobColumn,col('date','Дата решения',a=>a.date,'date')];
+ const records=gridRows('accepted',data.accepted.filter(a=>norm(findCv(a.resume)?.name).includes(norm(list.q))),columns);
+ list.page=Math.min(list.page,Math.max(0,Math.ceil(records.length/10)-1));
+ const rows=records.slice(list.page*10,(list.page+1)*10).map(a=>'<tr><td>'+person(findCv(a.resume))+'</td><td>'+esc(findJob(a.job)?.name)+'</td><td>'+date(a.date,true)+'</td><td>'+btn('Отменить принятие','undo',{cls:'link',id:a.resume,extra:'data-job="'+a.job+'"'})+'</td></tr>').join('');
+ $('app').innerHTML=heading('Принятые кандидаты','Решения рекрутёра по конкретным вакансиям.')+'<section class="card"><div class="toolbar compact">'+search('Имя кандидата','accepted-q',list.q)+'</div>'+gridControls('accepted',columns)+(rows?sortableTable('accepted',[...columns,'Действия'],rows):empty('Кандидаты не найдены',data.accepted.length?'Измените запрос или сбросьте фильтры.':'Принять кандидата можно в результатах проверки.'))+pagination(list,records.length,10)+'</section>';
+}
+function renderHistory(){
+ const list=lists.history, run=findRun(opened);
+ if(run){$('app').innerHTML=btn('К списку проверок','history-back',{cls:'link',glyph:'back'})+renderResult(run,true);return}
+ const columns=[col('name','Вакансия',r=>r.name),col('date','Запуск',r=>r.date,'date'),col('resumes','Резюме',r=>r.ids.length,'number'),col('criteria','Критерии',r=>r.criteria.length,'number'),col('status','Статус',r=>r.status,'select',runOptions)];
+ const records=gridRows('history',data.runs.filter(r=>norm(r.name).includes(norm(list.q))),columns);
+ list.page=Math.min(list.page,Math.max(0,Math.ceil(records.length/10)-1));
+ const rows=records.slice(list.page*10,(list.page+1)*10).map(r=>'<tr><td><strong>'+esc(r.name)+'</strong></td><td>'+date(r.date,true)+'</td><td>'+r.ids.length+'</td><td>'+r.criteria.length+'</td><td>'+status(r)+'</td><td><div class="cluster">'+btn('Открыть','open-run',{cls:'link',id:r.id})+btn('Удалить','remove-run',{cls:'link danger',id:r.id,disabled:r.status==='running'})+'</div></td></tr>').join('');
+ $('app').innerHTML=heading('История проверок','Каждая запись хранит один запуск и его условия.')+'<section class="card"><div class="toolbar compact">'+search('Название вакансии','history-q',list.q)+'</div>'+gridControls('history',columns)+(rows?sortableTable('history',[...columns,'Действия'],rows):empty('Проверки не найдены','Измените условия поиска или запустите проверку на главной.'))+pagination(list,records.length,10)+'</section>';
+}
+function render({focus=false}={}){
+ document.body.classList.toggle('auth-page',!!authView);
+ const target=document.activeElement;
+ const field=target?.dataset?.field, from=target?.selectionStart,to=target?.selectionEnd;
+ if(focus)buildTop();
+ if(authView)renderAuth();
+ else ({home:renderHome,resumes:renderResumes,jobs:renderJobs,accepted:renderAccepted,history:renderHistory,profile:renderProfile,settings:renderSettings})[view]();
+ if(focus)$('app').querySelector('h1')?.focus({preventScroll:true});
+ else if(field){const next=[...$('app').querySelectorAll('[data-field]')].find(el=>el.dataset.field===field&&el.dataset.id===target.dataset.id);next?.focus({preventScroll:true});if(next&&typeof from==='number')next.setSelectionRange(from,to)}
+ else if(target?.dataset?.action?.startsWith('grid-')){
+  [...$('app').querySelectorAll('[data-action]')].find(el=>el.dataset.action===target.dataset.action&&el.dataset.id===target.dataset.id)?.focus({preventScroll:true});
+ }
+}
+function renderAuth(){
+ const register=authView==='register',recover=authView==='recover';
+ const title=register?'Создать аккаунт':recover?'Восстановить пароль':'Войти в кабинет';
+ const password=(name,label,mode,minimum='')=>'<div class="field"><label for="auth-'+name+'">'+label+'</label><div class="auth-password"><input id="auth-'+name+'" name="'+name+'" class="control" type="password" autocomplete="'+mode+'" '+minimum+' required>'+btn('Показать','toggle-password',{id:name,cls:'password-toggle',extra:'aria-controls="auth-'+name+'" aria-pressed="false"'})+'</div></div>';
+ const tabs=recover?'':'<div class="auth-tabs" role="group" aria-label="Вход или регистрация">'+btn('Вход','auth-login',{cls:'auth-tab',extra:'aria-pressed="'+!register+'"'})+btn('Регистрация','auth-switch',{cls:'auth-tab',extra:'aria-pressed="'+register+'"'})+'</div>';
+ $('app').innerHTML='<section class="auth-wrap" aria-labelledby="auth-title"><div class="auth-brand">'+hireMark+'<div class="auth-wordmark">Hireville</div><p>Первичный отбор кандидатов</p></div>'+
+ '<div class="auth-card">'+tabs+'<form id="auth-form" class="auth-inner"><h1 id="auth-title" tabindex="-1">'+title+'</h1>'+
+ (recover?'<p>Введите почту, указанную при регистрации.</p>':'')+
+ (register?'<label class="field">Имя и фамилия<input name="name" class="control" autocomplete="name" maxlength="80" placeholder="Анна Ким" required></label>':'')+
+ '<label class="field">Электронная почта<input name="email" class="control" type="email" autocomplete="email" placeholder="name@example.com" required></label>'+
+ (recover?'':password('password','Пароль',register?'new-password':'current-password',register?'minlength="8"':''))+
+ (register?password('repeat','Повторите пароль','new-password')+'<p class="meta">Пароль должен содержать минимум 8 символов.</p>':'')+
+ '<p class="form-error" id="auth-error" role="alert" hidden></p><button class="button primary">'+(register?'Зарегистрироваться':recover?'Отправить ссылку':'Войти')+'</button>'+
+ (!register?'<div class="auth-help">'+(recover?btn('Вернуться ко входу','auth-login',{cls:'link'}):btn('Забыли пароль?','auth-recover',{cls:'link'}))+'</div>':'')+
+ '</form></div><div class="auth-bottom">'+btn('Открыть демо-кабинет','demo-login',{cls:'link'})+'</div></section>';
+}
+function renderProfile(){
+ $('app').innerHTML=heading('Профиль','Контактные данные личного кабинета.')+
+ '<div class="account-layout">'+
+ '<form class="card" id="profile-form"><div class="profile-sheet"><div class="cluster"><span class="avatar">'+esc(initials(data.profile.name))+'</span><div><h2>'+esc(data.profile.name)+'</h2><p class="meta">Рекрутёр</p></div></div></div>'+
+ '<div class="card-body"><label class="field">Имя и фамилия<input class="control" name="name" maxlength="80" required autocomplete="name" value="'+esc(data.profile.name)+'"></label>'+
+ '<label class="field">Почта<input class="control" name="email" type="email" required autocomplete="email" value="'+esc(data.profile.email)+'"><span class="label-note">На этот адрес приходят уведомления, которые вы включили.</span></label></div>'+
+ '<div class="card-footer row actions-end"><button class="button primary">Сохранить изменения</button></div></form></div>';
+}
+function renderSettings(){
+ $('app').innerHTML=heading('Настройки','Безопасность аккаунта Hireville.')+
+ '<div class="account-layout"><section class="card"><div class="section-head row"><div><h2>Пароль</h2><p class="meta">Измените пароль, который используете для входа.</p></div>'+btn('Изменить пароль','change-password')+'</div></section></div>';
+}
+const patterns=[
+ [/spring/i,/Spring Boot/i,/не (работал|знаком).*Spring/i],
+ [/postgres/i,/PostgreSQL/i,/не (работал|знаком).*PostgreSQL/i],
+ [/java/i,/(два|три|четыре|пять|шесть|[2-9]) (год|лет).*Java|Java.*(два|три|четыре|пять|шесть|[2-9]) (год|лет)/i,/Java.*(один год|1 год)|разработки на Java.*не было/i],
+ [/python/i,/Python/i,/не (работал|знаком).*Python/i],
+ [/\bsql\b/i,/SQL-запрос|отч[её]ты с SQL/i,/не (работал|знаком).*SQL/i],
+ [/ручн/i,/ручное тестирование/i,/не выполнял ручное/i],
+ [/api/i,/проверял.*API|тестировал.*API/i,/тестирования API пока нет/i]
+];
+function getVerdict(resume,criterion){
+ const matches=patterns.filter(([condition])=>condition.test(criterion));
+ if(matches.length===1&&matches[0][0].source==='java'&&!/(от|минимум|не менее)\s*(2|двух)/i.test(criterion))return {status:1,quote:'',reason:'Для этой формулировки в демоданных нет готового вывода.'};
+ if(!matches.length)return {status:1,quote:'',reason:'Для этого условия в демоданных нет готового вывода.'};
+ const checks=matches.map(([,yes,no])=>{
+  const negative=resume.lines.find(line=>no.test(line));
+  const positive=resume.lines.find(line=>yes.test(line));
+  return negative?{status:2,quote:negative}:positive?{status:0,quote:positive}:{status:1,quote:''};
+ });
+ const failure=checks.find(check=>check.status===2), missing=checks.find(check=>check.status===1);
+ const quotes=checks.map(check=>check.quote).filter(Boolean).join(' ');
+ if(failure)return {status:2,quote:failure.quote,reason:'В резюме есть явное расхождение с условием.'};
+ if(missing)return {status:1,quote:quotes,reason:checks.length>1?'Часть условия требует уточнения.':'В тексте резюме сведений недостаточно.'};
+ return {status:0,quote:quotes,reason:'Условие подтверждается фрагментом резюме.'};
+}
+function resultRows(run){
+ return run.done.map(id=>findCv(id)).filter(Boolean).map(cv=>{
+  const verdicts=run.criteria.map(criterion=>getVerdict(cv,criterion));
+  const score=verdicts.filter(v=>v.status===0).length;
+  return {cv,verdicts,score};
+ }).sort((a,b)=>b.score-a.score||a.cv.name.localeCompare(b.cv.name,'ru'));
+}
+function renderResult(run,historyView=false){
+ const scope='result-'+run.id;
+ const rows=resultRows(run);
+ const criteria=run.criteria.map((title,index)=>col('c'+index,title,row=>row.verdicts[index].status,'select',categories.map((name,i)=>option(i,name))));
+ const isAccepted=row=>data.accepted.some(a=>a.resume===row.cv.id&&a.job===run.job);
+ const gaps=row=>row.verdicts.filter(v=>v.status===1).length;
+ const mismatches=row=>row.verdicts.filter(v=>v.status===2).length;
+ const columns=[col('rank','Место',row=>row.rank,'number'),col('name','Кандидат',row=>row.cv.name),col('score','Подтверждено',row=>row.score,'number'),...criteria,col('gaps','Уточнить',gaps,'number'),col('mismatches','Расхождения',mismatches,'number'),col('accepted','Решение',row=>+isAccepted(row),'select',[option('1','Принят'),option('0','Без решения')])];
+ let rank=0,previous=-1;
+ rows.forEach((row,index)=>{if(row.score!==previous)rank=index+1;row.rank=rank;previous=row.score});
+ const visible=gridRows(scope,rows,columns,'rank');
+ const body=visible.map(row=>{
+  const {cv,verdicts,score,rank}=row;
+  return '<tr><td>'+rank+'</td><td>'+person(cv)+'</td><td class="rank"><strong>'+score+' из '+run.criteria.length+'</strong></td>'+verdicts.map((verdict,index)=>'<td><button class="status-btn" data-action="verdict" data-id="'+run.id+'" data-resume="'+cv.id+'" data-criterion="'+index+'">'+badge(categories[verdict.status],tones[verdict.status],true)+'</button></td>').join('')+'<td>'+gaps(row)+'</td><td>'+mismatches(row)+'</td><td>'+(isAccepted(row)?badge('Принят','good'):btn('Принять','accept',{id:cv.id,cls:'link',extra:'data-run="'+run.id+'"'}))+'</td></tr>';
+ }).join('');
+ const failed=run.failed.filter(id=>findCv(id));
+ const progress=run.status==='running'?'<div class="progress" role="progressbar" aria-label="Ход проверки" aria-valuemin="0" aria-valuemax="'+run.ids.length+'" aria-valuenow="'+run.done.length+'"><i style="width:'+Math.round(100*run.done.length/Math.max(1,run.ids.length))+'%"></i></div>':'';
+ return '<section class="card result" id="result"><div class="result-head"><div class="row"><div><h2>'+esc(historyView?run.name:'Результаты · '+run.name)+'</h2><p class="meta">'+date(run.date,true)+' · Проверено '+run.done.length+' из '+run.ids.length+'</p></div>'+status(run)+'</div>'+progress+'</div>'+
+ (failed.length&&run.status!=='running'?'<div class="section-head row"><span>'+badge('Ошибка проверки','warn')+' <span class="meta">'+failed.map(id=>esc(findCv(id).name)).join(', ')+'</span></span>'+btn('Повторить для оставшихся','retry',{id:run.id,disabled:data.runs.some(r=>r.status==='running')})+'</div>':'')+
+ (rows.length?'<div style="padding-top:12px">'+gridControls(scope,columns,'rank')+'</div>':'')+
+ (body?sortableTable(scope,columns,body,'rank'):empty(rows.length?'Резюме не найдены':run.status==='running'?'Проверяем резюме':'Результаты недоступны',rows.length?'Измените фильтры.':run.status==='running'?'Результаты появятся здесь по мере готовности.':'Можно повторить проверку для оставшихся резюме.'))+
+ (rows.length?'<div class="table-foot muted">Показано '+visible.length+' из '+rows.length+'</div>':'')+'</section>';
+}
+function newId(records){return Math.max(0,...records.map(r=>r.id))+1}
+function startRun(){
+ const job=findJob(chosenJob);
+ if(!job||job.archived||!selected.size||data.runs.some(r=>r.status==='running'))return;
+ const run={id:newId(data.runs),job:job.id,name:job.name,criteria:[...job.criteria],ids:[...selected],done:[],failed:[],status:'running',date:new Date().toISOString(),email};
+ data.runs.unshift(run);active=run.id;gridStates.delete('result-'+run.id);save();render();
+ $('result')?.scrollIntoView({block:'start',behavior:'smooth'});
+ processRun(run,run.ids.slice());
+}
+function processRun(run,pending){
+ const next=pending.shift();
+ if(next===undefined){run.status=run.failed.length?'partial':'done';save();if(view==='home'||view==='history')render();if(run.email)notify('Демонстрация: уведомление о завершении готово.');return}
+ setTimeout(()=>{
+  if(findCv(next)&&run.ids.includes(next)&&!run.done.includes(next))run.done.push(next);
+  save();
+  if((view==='home'&&active===run.id)||(view==='history'&&opened===run.id))render();
+  processRun(run,pending);
+ },240);
+}
+function dialog(title,body,action=null,label='Сохранить',tone='primary'){
+ modalAction=action;
+ $('modal').innerHTML='<form id="dialog-form"><div class="dialog-head row"><h2 id="modal-title">'+esc(title)+'</h2>'+btn('','close',{cls:'button icon-btn',glyph:'x',extra:'aria-label="Закрыть окно"'})+'</div><div class="dialog-body">'+body+'</div><div class="dialog-foot">'+btn(action?'Отмена':'Закрыть','close')+(action?'<button type="submit" class="button '+tone+'">'+esc(label)+'</button>':'')+'</div></form>';
+ if(!$('modal').open)$('modal').showModal();
+}
+function confirm(title,message,action,label='Удалить'){
+ dialog(title,'<p>'+esc(message)+'</p>',action,label,'danger');
+}
+function showCv(id){
+ const r=findCv(id);if(!r)return;
+ dialog(r.name,'<div class="row"><strong>'+esc(r.role)+'</strong>'+sourceTag(r.source)+'</div>'+
+ (r.readable?'<div class="cv-text">'+esc(r.lines.join('\n\n'))+'</div>':'<p class="inline-note">Текст не найден. Загрузите PDF с выделяемым текстом или файл DOCX.</p>'));
+}
+function criterionInput(value=''){
+ return '<div class="criterion-row"><input class="control" name="criterion" aria-label="Условие отбора" placeholder="Например, опыт работы с PostgreSQL" maxlength="240" value="'+esc(value)+'">'+btn('','drop-criterion',{cls:'button icon-btn',glyph:'x',extra:'aria-label="Убрать условие"'})+'</div>';
+}
+function editJob(id){
+ const job=findJob(id);
+ dialog(job?'Изменить вакансию':'Добавить вакансию','<label class="field">Название<input class="control" name="name" required maxlength="90" value="'+esc(job?.name||'')+'"></label><div><h3>Условия отбора</h3><p class="meta">Одно поле даёт один столбец в результатах. В поле можно написать составное условие.</p></div><div id="criteria-fields" class="dialog-body" style="padding:0">'+(job?.criteria||['']).map(criterionInput).join('')+'</div>'+btn('Добавить условие','add-criterion',{cls:'link',glyph:'plus'})+'<p class="meta" id="criteria-error" role="alert"></p>',form=>{
+  const fields=new FormData(form),name=fields.get('name').trim();
+  const criteria=fields.getAll('criterion').map(c=>c.trim()).filter(Boolean);
+  if(!name||!criteria.length){$('criteria-error').textContent='Укажите название и хотя бы одно условие.';return false}
+  if(job){job.name=name;job.criteria=criteria}else{const id=newId(data.jobs);data.jobs.push({id,name,criteria,archived:false});if(view==='home')chosenJob=id;archived=false}
+  notify('Вакансия сохранена.');
+ });
+}
+function upload(){
+ dialog('Добавить резюме','<label class="field">Выберите файлы<input name="files" type="file" accept=".pdf,.docx" multiple required></label><p class="meta">PDF с выделяемым текстом или DOCX. Можно выбрать несколько файлов.</p><div id="upload-list" class="stack" aria-live="polite"></div><p id="upload-error" class="form-error" role="alert"></p>',form=>{
+  const files=[...form.elements.files.files];
+  if(!files.length||files.some(f=>!/\.(pdf|docx)$/i.test(f.name))){$('upload-error').textContent='Выберите файлы PDF или DOCX.';return false}
+  let id=newId(data.resumes);
+  for(const file of files){
+   const readable=!/^scan\b/i.test(file.name);
+   data.resumes.unshift({id:id++,name:file.name.replace(/\.(pdf|docx)$/i,''),role:readable?'Не указана':'Текст не извлечён',source:'MANUAL',lines:readable?['Тестовая запись из файла '+file.name+'.']:[],readable,date:new Date().toISOString()});
+  }
+  lists[view].page=0;notify('Добавлено файлов: '+files.length+'.');
+ },'Добавить');
+}
+function openHh(){
+ const connected=data.hh.connected;
+ const list=data.hh.sources.map(s=>'<div class="connection"><div class="row"><div><strong>'+esc(s.name)+'</strong><div class="meta">Вакансия HH № '+esc(s.id)+'</div></div>'+badge(s.daily?'Раз в день':'Вручную',s.daily?'good':'neutral')+'</div>'+
+ '<p class="meta">'+(s.last?date(s.last,true)+' · '+(s.count?'Добавлено '+s.count+' резюме':'Новых откликов нет'):'Отклики ещё не загружались')+'</p>'+
+ '<div class="cluster">'+btn('Загрузить новые отклики','hh-load',{id:s.id,cls:'button'})+btn('Настройки','hh-settings',{id:s.id,cls:'link'})+
+ (s.lastIds?.length?btn('Показать загруженные','hh-batch',{id:s.id,cls:'link'}):'')+'</div></div>').join('');
+ dialog('Импорт из HH','<div class="row"><div class="cluster">'+badge('HH','hh-mark')+badge(connected?'Аккаунт подключён':'Аккаунт не подключён',connected?'good':'neutral',true)+'</div>'+(connected?btn('Отключить','hh-disconnect',{cls:'link danger'}):'')+'</div>'+
+ (!connected?'<p>Подключите аккаунт работодателя, чтобы загружать отклики со своих вакансий.</p>'+btn('Подключить HH','hh-connect',{cls:'button primary'}):
+ '<p class="meta">Первая загрузка добавит доступные отклики. Следующие загрузки добавят только новые.</p>'+list+btn('Добавить ссылку на вакансию','hh-add',{cls:'button primary',glyph:'plus'}))+
+ '<p class="meta">Деморежим · подключение и отклики имитируются.</p>');
+}
+function editHh(id){
+ const source=data.hh.sources.find(s=>s.id===id);
+ dialog(source?'Настройки источника HH':'Добавить вакансию из HH',
+ '<label class="field">Ссылка на вакансию<input name="url" class="control" type="url" value="'+esc(source?.url||'')+'" placeholder="https://hh.kz/vacancy/123456789" required '+(source?'readonly':'')+'></label>'+
+ (!source?btn('Подставить пример','hh-example',{cls:'link'}):'')+
+ '<label class="choice"><input name="daily" type="checkbox" '+(source?.daily?'checked':'')+'> Загружать новые отклики раз в день</label>'+
+ '<label class="choice"><input name="email" type="checkbox" '+(source?.email?'checked':'')+'> Сообщать на почту о новых откликах</label><p class="meta">Письмо приходит, когда найдены новые отклики.</p><p id="hh-error" class="form-error" role="alert"></p>',form=>{
+  const fields=new FormData(form);
+  let url;
+  try{url=new URL(fields.get('url'));}catch{$('hh-error').textContent='Укажите ссылку на страницу вакансии HH.';return false}
+  const match=url.pathname.match(/^\/vacancy\/(\d+)\/?$/);
+  if(url.protocol!=='https:'||!['hh.kz','hh.ru','www.hh.kz','www.hh.ru'].includes(url.hostname)||!match){
+   $('hh-error').textContent='Укажите ссылку на страницу вакансии HH.';return false;
+  }
+  if(!source&&data.hh.sources.some(s=>s.id===match[1])){$('hh-error').textContent='Эта вакансия уже подключена.';return false}
+  const row=source||{id:match[1],name:match[1]==='123456789'?'Java-разработчик':'Вакансия HH № '+match[1],url:url.origin+url.pathname,last:'',lastIds:[]};
+  row.daily=fields.has('daily');row.email=fields.has('email');
+  if(!source)data.hh.sources.unshift(row);
+  setTimeout(openHh,0);
+ },source?'Сохранить':'Добавить');
+}
+function loadHh(id){
+ const source=data.hh.sources.find(s=>s.id===id);
+ if(!source||!data.hh.connected)return;
+ const batch=[
+   ['Вероника Смирнова','Java-разработчик',['Два года коммерческой разработки на Java.','Использовала Spring Boot и PostgreSQL.']],
+   ['Аскар Ниязов','Backend-разработчик',['Работал со Spring Boot.','Использовал PostgreSQL в проекте.']],
+   ['Кристина Цой','Java-разработчик',['Общий коммерческий опыт с Java — один год.','Участвовала в разработке API.']]
+ ];
+ const now=new Date().toISOString(), added=[];
+ let next=newId(data.resumes);
+ if(!source.last)for(const [name,role,lines] of batch){
+  const resume={id:next++,name,role,lines,source:'HH',readable:true,date:now};
+  data.resumes.unshift(resume);added.push(resume.id);
+ }
+ source.last=now;source.count=added.length;
+ if(added.length)source.lastIds=added;
+ lists.resumes.page=0;save();render();openHh();
+ notify(added.length?'Добавлено '+added.length+' резюме.':'Новых откликов нет.');
+}
+function showHhBatch(id){
+ const source=data.hh.sources.find(s=>s.id===id);
+ const rows=(source?.lastIds||[]).map(findCv).filter(Boolean);
+ dialog('Загруженные отклики',(rows.length?rows.map(r=>'<div class="file-chip">'+person(r)+sourceTag(r.source)+'</div>').join(''):empty('Резюме недоступны',''))+btn('К источникам HH','import',{cls:'link',glyph:'back'}));
+}
+function changePassword(){
+ dialog('Изменить пароль','<label class="field">Текущий пароль<input name="current" class="control" type="password" autocomplete="current-password" required></label>'+
+ '<label class="field">Новый пароль<input name="password" class="control" type="password" autocomplete="new-password" minlength="8" required><small>Минимум 8 символов.</small></label>'+
+ '<label class="field">Повторите новый пароль<input name="repeat" class="control" type="password" autocomplete="new-password" required></label><p id="password-error" class="form-error" role="alert"></p><p class="meta">Деморежим. Используйте вымышленные данные.</p>',form=>{
+  const fields=new FormData(form);
+  if(fields.get('password')!==fields.get('repeat')){$('password-error').textContent='Пароли не совпадают.';return false}
+  if(fields.get('password')===fields.get('current')){$('password-error').textContent='Новый пароль должен отличаться от текущего.';return false}
+  notify('Форма прошла проверку. Пароль в макете не сохраняется.');
+ },'Изменить пароль');
+}
+function removeCv(id){
+ const r=findCv(id);if(!r)return;
+ confirm('Удалить резюме?','Резюме «'+r.name+'», его результаты и цитаты исчезнут из прошлых проверок. Решения о принятии по этому резюме тоже будут удалены.',()=>{
+  data.resumes=data.resumes.filter(cv=>cv.id!==id);
+  data.accepted=data.accepted.filter(a=>a.resume!==id);
+  data.runs.forEach(r=>{for(const field of ['ids','done','failed'])r[field]=r[field].filter(n=>n!==id);if(r.status==='partial'&&!r.failed.length)r.status='done'});
+  selected.delete(id);notify('Резюме удалено.');
+ });
+}
+function accept(id,runId){
+ const resume=findCv(id),run=findRun(runId);
+ if(!resume||!run||data.accepted.some(a=>a.resume===id&&a.job===run.job))return;
+ confirm('Принять кандидата?',resume.name+' появится в списке принятых по вакансии «'+run.name+'».',()=>{
+  data.accepted.unshift({resume:id,job:run.job,date:new Date().toISOString()});notify('Кандидат принят.');
+ },'Принять');
+}
+function togglePage(){
+ const boxes=[...$('app').querySelectorAll('[data-field=pick]:enabled')];
+ if($('select-page').checked){
+  for(const box of boxes)if(selected.size<limit)selected.add(+box.dataset.id);
+  if(boxes.some(box=>!selected.has(+box.dataset.id)))notify('За один запуск можно проверить до 20 резюме.');
+ }else for(const box of boxes)selected.delete(+box.dataset.id);
+}
+document.addEventListener('submit',event=>{
+ if(event.target.id==='auth-form'){
+  event.preventDefault();
+  const fields=new FormData(event.target);
+  const error=message=>{$('auth-error').textContent=message;$('auth-error').hidden=false};
+  if(authView==='recover'){
+   dialog('Проверьте почту','<p>Если аккаунт с этой почтой существует, на неё придёт ссылка для восстановления пароля.</p><p class="meta">В макете письмо не отправляется.</p>');
+   return;
+  }
+  if(authView==='register'){
+   if(!fields.get('name').trim()){error('Укажите имя и фамилию.');return}
+   if(fields.get('password')!==fields.get('repeat')){error('Пароли не совпадают.');return}
+  }
+  data.profile={name:fields.get('name')?.trim()||data.profile.name,email:fields.get('email').trim()};
+  save();
+  enterPreview();return;
+ }
+ if(event.target.id==='profile-form'){
+  event.preventDefault();
+  const fields=new FormData(event.target),name=fields.get('name').trim();
+  if(!name){notify('Укажите имя и фамилию.');return}
+  data.profile={name,email:fields.get('email').trim()};save();buildTop();render();
+  notify('Профиль сохранён.');return;
+ }
+ if(event.target.id!=='dialog-form')return;
+ event.preventDefault();
+ if(modalAction&&modalAction(event.target)!==false){$('modal').close();save();render()}
+});
+document.addEventListener('input',event=>{
+ const field=event.target.dataset.field;
+ if(field==='grid-value'&&event.target.type==='search'){updateGridFilter(event.target);return}
+ if(!['cv-q','accepted-q','history-q'].includes(field))return;
+ lists[view].q=event.target.value;lists[view].page=0;render();
+});
+document.addEventListener('change',event=>{
+ if(event.target.name==='files'&&$('upload-list')){
+  $('upload-list').innerHTML=[...event.target.files].map(f=>'<div class="file-chip"><span>'+esc(f.name)+'</span><span class="meta">'+esc(f.name.split('.').pop().toUpperCase())+'</span></div>').join('');
+  return;
+ }
+ const {field,id}=event.target.dataset,value=event.target.value;
+ if(!field)return;
+ if(field==='grid-value'){if(event.target.type!=='search')updateGridFilter(event.target);return}
+ if(field==='pick'){
+  if(!event.target.checked)selected.delete(+id);
+  else if(selected.size<limit)selected.add(+id);
+  else notify('За один запуск можно проверить до 20 резюме.');
+ }else if(field==='pick-page')togglePage();
+ else if(field==='job')chosenJob=+value;
+ else if(field==='email'){email=event.target.checked;return}
+ else return;
+ render();
+});
+function updateGridFilter(target){
+ const [scope,key]=target.dataset.id.split(':');
+ gridState(scope).values[key]=target.value;
+ if(lists[scope])lists[scope].page=0;
+ render();
+}
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!$('intro-screen').hidden){event.preventDefault();hideIntro();return}
+ if(event.key==='Escape'&&$('account-popover')&&!$('account-popover').hidden){
+  event.preventDefault();showAccountMenu(false,true);
+ }
+});
+document.addEventListener('focusin',event=>{
+ if(!event.target.closest('.account-menu'))showAccountMenu(false);
+});
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.account-menu'))showAccountMenu(false);
+ const target=event.target.closest('[data-action]');if(!target)return;
+ const {action,id,job,run,resume,criterion}=target.dataset,n=+id;
+ switch(action){
+  case 'tab': view=id;opened=null;render({focus:true});window.scrollTo(0,0);break;
+  case 'grid-toggle':{const state=gridState(id);state.open=!state.open;render();break}
+  case 'grid-reset':{
+   gridState(id).values={};
+   if(lists[id]){lists[id].page=0;lists[id].q=''}
+   render();$('app').querySelector('[data-action="grid-toggle"][data-id="'+id+'"]')?.focus({preventScroll:true});break;
+  }
+  case 'grid-sort':{
+   const [scope,column]=id.split(':'),state=gridState(scope);
+   if(state.sort===column)state.desc=!state.desc;
+   else{state.sort=column;state.desc=false}
+   if(lists[scope])lists[scope].page=0;
+   render();break;
+  }
+  case 'account-toggle':showAccountMenu($('account-popover').hidden);break;
+  case 'profile':case 'settings':view=action;render({focus:true});window.scrollTo(0,0);break;
+  case 'change-password':changePassword();break;
+  case 'sign-out':setSessionValue(sessionKey,null);authView='login';render({focus:true});window.scrollTo(0,0);break;
+  case 'auth-switch':authView='register';render({focus:true});break;
+  case 'auth-recover':authView='recover';render({focus:true});break;
+  case 'auth-login':authView='login';render({focus:true});break;
+  case 'demo-login':enterPreview();break;
+  case 'skip-intro':hideIntro();break;
+  case 'toggle-password':{
+   const input=$('auth-'+id),visible=input.type==='password';
+   input.type=visible?'text':'password';target.textContent=visible?'Скрыть':'Показать';
+   target.setAttribute('aria-pressed',String(visible));break;
+  }
+  case 'prev': case 'next':lists[view].page+=action==='prev'?-1:1;render();break;
+  case 'clear':selected.clear();render();break;
+  case 'launch':startRun();break;
+  case 'cv':showCv(n);break;
+  case 'upload':upload();break;
+  case 'import':openHh();break;
+  case 'hh-connect':data.hh.connected=true;save();openHh();break;
+  case 'hh-disconnect':
+   confirm('Отключить аккаунт HH?','Новые отклики перестанут загружаться. Уже добавленные резюме останутся в списке.',()=>{
+    data.hh.connected=false;notify('Аккаунт HH отключён.');setTimeout(openHh,0);
+   },'Отключить');break;
+  case 'hh-add':editHh();break;
+  case 'hh-settings':editHh(id);break;
+  case 'hh-example':$('dialog-form').elements.url.value='https://hh.kz/vacancy/123456789';break;
+  case 'hh-load':loadHh(id);break;
+  case 'hh-batch':showHhBatch(id);break;
+  case 'new-job':editJob();break;
+  case 'edit-job':editJob(n);break;
+  case 'add-criterion':$('criteria-fields').insertAdjacentHTML('beforeend',criterionInput());$('criteria-fields').lastElementChild.querySelector('input').focus();break;
+  case 'drop-criterion':{const row=target.closest('.criterion-row');if(row.parentElement.children.length>1)row.remove();else row.querySelector('input').value='';break}
+  case 'active-jobs':case 'archived-jobs':case 'all-jobs':archived=action==='all-jobs'?null:action==='archived-jobs';render();break;
+  case 'archive':{
+   const j=findJob(n);
+   if(j.archived){j.archived=false;save();render();notify('Вакансия восстановлена.');break}
+   confirm('Архивировать вакансию?','«'+j.name+'» исчезнет из выбора для новых проверок. История и решения останутся доступны.',()=>{
+    j.archived=true;if(chosenJob===j.id)chosenJob=data.jobs.find(x=>!x.archived)?.id;notify('Вакансия в архиве.');
+   },'Архивировать');break;
+  }
+  case 'open-run':opened=n;render();$('result')?.scrollIntoView({block:'start'});break;
+  case 'history-back':opened=null;render();window.scrollTo(0,0);break;
+  case 'remove-run':confirm('Удалить проверку?','Удалятся условия и результаты этого запуска. Резюме и решения о принятии сохранятся.',()=>{
+   data.runs=data.runs.filter(r=>r.id!==n);if(active===n)active=null;notify('Проверка удалена.');
+  });break;
+  case 'retry':{
+   const r=findRun(n);if(!r||data.runs.some(run=>run.status==='running'))break;
+   const pending=r.failed.slice();r.failed=[];r.status='running';save();render();processRun(r,pending);break;
+  }
+  case 'verdict':{
+   const r=findRun(n),cv=findCv(+resume),condition=r.criteria[+criterion],v=getVerdict(cv,condition);
+   dialog(condition,'<div class="row"><strong>'+esc(cv.name)+'</strong>'+badge(categories[v.status],tones[v.status],true)+'</div><p>'+esc(v.reason)+'</p>'+(v.quote?'<blockquote class="quote">'+esc(v.quote)+'</blockquote>':''));
+   break;
+  }
+  case 'accept':accept(n,+run);break;
+  case 'undo':confirm('Отменить принятие?',findCv(n).name+' исчезнет из списка принятых по этой вакансии.',()=>{
+   data.accepted=data.accepted.filter(a=>a.resume!==n||a.job!==+job);notify('Решение отменено.');
+  },'Отменить принятие');break;
+  case 'remove-cv':removeCv(n);break;
+  case 'close':$('modal').close();break;
+ }
+});
+function enterPreview(){
+ setSessionValue(sessionKey,'1');authView='';view='home';render({focus:true});
+}
+function hideIntro(){
+ const intro=$('intro-screen');
+ intro.hidden=true;
+ $('auth-title')?.focus({preventScroll:true});
+}
+function showIntro(){
+ const key='hireville-preview-intro-seen';
+ if(!authView||sessionValue(key))return;
+ setSessionValue(key,'1');
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const intro=$('intro-screen');
+ intro.innerHTML='<span class="intro-lockup">'+hireMark+'<span class="intro-wordmark">Hireville</span></span>';
+ intro.hidden=false;
+ intro.focus({preventScroll:true});
+ setTimeout(()=>{if(!intro.hidden)hideIntro()},1820);
+}
+save();buildTop();render();showIntro();
+</script>
+</body>
+</html>
