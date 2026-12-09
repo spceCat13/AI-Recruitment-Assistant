@@ -12,6 +12,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -34,4 +35,17 @@ public interface ResumeRepository
     @Modifying
     @Query("delete from ResumeEntity r where r.id = :id and r.ownerId = :ownerId")
     int deleteOwned(@Param("id") Long id, @Param("ownerId") Long ownerId);
+
+    @Transactional
+    @Modifying
+    @Query("""
+            update ResumeEntity r
+            set r.candidateName = :candidateName
+            where r.id = :id and r.ownerId = :ownerId and r.candidateName is null
+            """)
+    int fillCandidateNameIfAbsent(
+            @Param("id") Long id,
+            @Param("ownerId") Long ownerId,
+            @Param("candidateName") String candidateName
+    );
 }

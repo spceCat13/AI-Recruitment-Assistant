@@ -18,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.core.task.TaskRejectedException;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -36,6 +37,8 @@ public class ResumeService {
 
     private static final int MAX_FILES = 10;
     private static final long MAX_FILE_BYTES = 5L * 1024 * 1024;
+
+    private final ResumeMetadataService resumeMetadataService;
 
     private static final Map<String, String> SORT_FIELDS = Map.of(
             "candidateName", "candidateName",
@@ -102,12 +105,24 @@ public class ResumeService {
                     new ResumeEntity(ownerId, hasText ? text : null, source, status)
             );
 
+            if (hasText) {
+                scheduleMetadataExtraction(ownerId, saved.getId(), text);
+            }
+
             return new ResumeDTO.UploadItem(fileName, saved.getId(), status.getCode(), null);
         } catch (DataAccessException exception) {
             log.error("Cannot store resume for user {} ({})",
                     ownerId, exception.getClass().getSimpleName());
 
             return failed(fileName, "STORAGE_ERROR");
+        }
+    }
+
+    private void scheduleMetadataExtraction(Long ownerId, Long resumeId, String resumeText) {
+        try {
+            resumeMetadataService.extractInBackground(ownerId, resumeId, resumeText);
+        } catch (TaskRejectedException exception) {
+            log.warn("Очередь извлечения имени заполнена, резюме {}", resumeId);
         }
     }
 
