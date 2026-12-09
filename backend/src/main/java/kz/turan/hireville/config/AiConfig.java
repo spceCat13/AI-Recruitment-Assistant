@@ -19,10 +19,11 @@ public class AiConfig {
     public ResumeAnalysisClient resumeAnalysisClient(
             @Value("${app.ai.mode:stub}") String mode,
             @Value("${app.ai.base-url:http://localhost:8000}") String baseUrl,
-            @Value("${app.ai.stub-metadata-delay-ms:0}") long metadataDelayMs
+            @Value("${app.ai.stub-metadata-delay-ms:0}") long metadataDelayMs,
+            @Value("${app.ai.stub-fail-once-marker:}") String failOnceMarker
     ) {
         return switch (mode) {
-            case "stub" -> new StubResumeAnalysisClient(metadataDelayMs);
+            case "stub" -> new StubResumeAnalysisClient(metadataDelayMs, failOnceMarker);
             case "http" -> new HttpResumeAnalysisClient(baseUrl);
             default -> throw new IllegalArgumentException(
                     "app.ai.mode должен быть stub или http"

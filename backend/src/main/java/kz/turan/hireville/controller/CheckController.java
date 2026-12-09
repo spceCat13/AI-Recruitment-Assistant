@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -50,6 +51,23 @@ public class CheckController {
             @PathVariable("id") Long id
     ) {
         return service.get(ownerId, id);
+    }
+
+    @PostMapping("/{id}/retry")
+    public ResponseEntity<CheckDTO.Retried> retry(
+            @AuthenticationPrincipal Long ownerId,
+            @PathVariable("id") Long id
+    ) {
+        return ResponseEntity.accepted().body(service.retry(ownerId, id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(
+            @AuthenticationPrincipal Long ownerId,
+            @PathVariable("id") Long id
+    ) {
+        service.delete(ownerId, id);
+        return ResponseEntity.noContent().build();
     }
 
     @ExceptionHandler(CheckApiException.class)

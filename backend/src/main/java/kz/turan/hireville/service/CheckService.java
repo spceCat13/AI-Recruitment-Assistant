@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.dao.DuplicateKeyException;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -45,6 +46,7 @@ public class CheckService {
     private final CheckRepository checks;
     private final VacancyRepository vacancies;
     private final ResumeRepository resumes;
+
 
     @Transactional
     public CheckDTO.Started start(Long ownerId, CheckDTO.StartRequest request) {
@@ -177,6 +179,43 @@ public class CheckService {
 
         return new CheckDTO.Details(header, checks.findCriteria(checkId),
                 new CheckDTO.Progress(header.getResumeCount(), completed, failed), results);
+    }
+
+    @Transactional
+    public CheckDTO.Retried retry(Long ownerId, Long checkId) {
+        requireFinished(ownerId, checkId);
+        checks.lockParticipatingResumes(checkId);
+
+        int requeued = checks.requeueFailedResumes(checkId);
+        if (requeued == 0) {
+            throw new CheckApiException(HttpStatus.CONFLICT, "NO_FAILED_RESUMES",
+                    "В проверке нет резюме с ошибками");
+        }
+
+        try {
+            checks.requeueCheck(checkId);
+        } catch (DuplicateKeyException exception) {
+            throw new CheckApiException(HttpStatus.CONFLICT, "CHECK_ALREADY_RUNNING",
+                    "У тебя уже есть активная проверка");
+        }
+
+        return new CheckDTO.Retried(checkId, requeued);
+    }
+
+    @Transactional
+    public void delete(Long ownerId, Long checkId) {
+        requireFinished(ownerId, checkId);
+        checks.deleteCheck(ownerId, checkId);
+    }
+
+    private void requireFinished(Long ownerId, Long checkId) {
+        long statusId = checks.lockOwnedStatusId(ownerId, checkId)
+                .orElseThrow(() -> notFound("CHECK_NOT_FOUND", "Проверка не найдена"));
+
+        if (statusId == 1 || statusId == 2) {
+            throw new CheckApiException(HttpStatus.CONFLICT, "CHECK_IN_PROGRESS",
+                    "Проверка ещё выполняется");
+        }
     }
 
     private void addRange(StringBuilder where, Map<String, Object> params, String column,

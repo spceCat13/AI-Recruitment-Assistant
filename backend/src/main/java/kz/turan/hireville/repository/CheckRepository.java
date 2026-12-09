@@ -115,16 +115,21 @@ public class CheckRepository {
     public List<CheckDTO.Result> findResults(Long checkId) {
         return jdbc.sql("""
                 select r.resume_id, p.candidate_name, s.code, r.matched_count,
-                       r.criterion_results, r.error_code
+                       r.criterion_results, r.error_code,
+                       (a.resume_id is not null) as accepted
                 from public.check_resumes r
+                join public.checks c on c.id = r.check_id
                 join public.resumes p on p.id = r.resume_id
                 join public.dict_check_resume_statuses s on s.id = r.status_id
+                left join public.accepted_candidates a
+                    on a.vacancy_id = c.vacancy_id and a.resume_id = r.resume_id
                 where r.check_id = :id
                 order by r.matched_count desc nulls last, r.resume_id
                 """)
-                .param("id", checkId).query(this::toResult).list();
+                .param("id", checkId)
+                .query(this::toResult)
+                .list();
     }
-
     public Optional<Job> claimNext() {
         Optional<Long> next = jdbc.sql("""
                 select c.id from public.checks c
@@ -203,8 +208,8 @@ public class CheckRepository {
                 .param("errorCode", errorCode).update();
     }
 
-    public void finishIfDone(Long checkId) {
-        jdbc.sql("""
+    public boolean finishIfDone(Long checkId) {
+        return jdbc.sql("""
                 update public.checks c
                 set status_id = case
                     when not exists (
@@ -223,7 +228,7 @@ public class CheckRepository {
                     where r.check_id = c.id and r.status_id in (1, 2)
                 )
                 """)
-                .param("id", checkId).update();
+                .param("id", checkId).update() == 1;
     }
 
     private CheckDTO.Header toHeader(ResultSet rs, int row) throws SQLException {
@@ -251,9 +256,75 @@ public class CheckRepository {
             }
         }
 
-        return new CheckDTO.Result(rs.getLong("resume_id"), rs.getString("candidate_name"),
+        return new CheckDTO.Result(
+                rs.getLong("resume_id"), rs.getString("candidate_name"),
                 rs.getString("code"), rs.getObject("matched_count", Integer.class),
-                insufficient, notMatched, false, results, rs.getString("error_code"), null);
+                insufficient, notMatched, rs.getBoolean("accepted"),
+                results, rs.getString("error_code"), null
+        );
+    }
+
+    public Optional<Long> lockOwnedStatusId(Long ownerId, Long checkId) {
+        return jdbc.sql("""
+                select c.status_id from public.checks c
+                where c.id = :id and c.owner_id = :ownerId
+                for update of c
+                """)
+                .param("id", checkId).param("ownerId", ownerId)
+                .query(Long.class).optional();
+    }
+
+    public void lockParticipatingResumes(Long checkId) {
+        jdbc.sql("""
+                select p.id from public.check_resumes r
+                join public.resumes p on p.id = r.resume_id
+                where r.check_id = :id
+                order by p.id
+                for update of p
+                """)
+                .param("id", checkId).query(Long.class).list();
+    }
+
+    public int requeueFailedResumes(Long checkId) {
+        return jdbc.sql("""
+                update public.check_resumes
+                set status_id = 1, matched_count = null, criterion_results = null,
+                    error_code = null, started_at = null, finished_at = null
+                where check_id = :id and status_id = 4
+                """)
+                .param("id", checkId).update();
+    }
+
+    public void requeueCheck(Long checkId) {
+        jdbc.sql("""
+                update public.checks
+                set status_id = 1, finished_at = null
+                where id = :id
+                """)
+                .param("id", checkId).update();
+    }
+
+    public void deleteCheck(Long ownerId, Long checkId) {
+        jdbc.sql("""
+                delete from public.checks
+                where id = :id and owner_id = :ownerId
+                """)
+                .param("id", checkId).param("ownerId", ownerId).update();
+    }
+
+    public int recoverRunningChecks() {
+        jdbc.sql("""
+                update public.checks
+                set status_id = 1, finished_at = null
+                where status_id = 2
+                """).update();
+
+        return jdbc.sql("""
+                update public.check_resumes r
+                set status_id = 1, started_at = null
+                from public.checks c
+                where c.id = r.check_id and c.status_id = 1 and r.status_id = 2
+                """).update();
     }
 
     @Getter

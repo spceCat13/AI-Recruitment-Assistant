@@ -101,6 +101,13 @@ public final class CheckDTO {
     }
 
     @Getter
+    @AllArgsConstructor
+    public static class Retried {
+        private final Long id;
+        private final int requeuedCount;
+    }
+
+    @Getter
     public static class Details extends Header {
         private final List<AiDTO.Criterion> criteria;
         private final Progress progress;

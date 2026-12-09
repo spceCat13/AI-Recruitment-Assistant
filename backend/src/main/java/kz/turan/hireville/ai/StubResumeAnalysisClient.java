@@ -1,6 +1,10 @@
 package kz.turan.hireville.ai;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.client.ResourceAccessException;
+
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import java.util.List;
 
@@ -10,6 +14,8 @@ public class StubResumeAnalysisClient implements ResumeAnalysisClient {
     private static final String NAME_PREFIX = "ФИО:";
 
     private final long metadataDelayMs;
+    private final String failOnceMarker;
+    private final Set<Long> simulatedFailures = ConcurrentHashMap.newKeySet();
 
     @Override
     public AiDTO.MetadataResponse extractMetadata(AiDTO.MetadataRequest request) {
@@ -35,6 +41,13 @@ public class StubResumeAnalysisClient implements ResumeAnalysisClient {
 
     @Override
     public AiDTO.EvaluationResponse evaluate(AiDTO.EvaluationRequest request) {
+        if (!failOnceMarker.isBlank()
+                && request.getResumeText().contains(failOnceMarker)
+                && !request.getCriteria().isEmpty()
+                && simulatedFailures.add(request.getCriteria().getFirst().getId())) {
+            throw new ResourceAccessException("Тестовый сбой заглушки при оценке резюме");
+        }
+
         List<AiDTO.CriterionResult> results = request.getCriteria().stream()
                 .map(criterion -> evaluateCriterion(request.getResumeText(), criterion))
                 .toList();

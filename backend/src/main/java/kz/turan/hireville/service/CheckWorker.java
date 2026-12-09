@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientResponseException;
+import jakarta.annotation.PostConstruct;
+import kz.turan.hireville.repository.NotificationRepository;
 
 import java.net.SocketTimeoutException;
 import java.net.http.HttpTimeoutException;
@@ -24,6 +26,15 @@ public class CheckWorker {
     private final CheckRepository checks;
     private final ResumeAnalysisService analysis;
     private final TransactionTemplate transactions;
+    private final NotificationRepository notifications;
+
+    @PostConstruct
+    public void recoverQueue() {
+        Integer recovered = transactions.execute(status -> checks.recoverRunningChecks());
+        if (recovered != null && recovered > 0) {
+            log.info("После перезапуска возвращено в очередь резюме: {}", recovered);
+        }
+    }
 
     @Scheduled(fixedDelay = 500)
     public void runNext() {
@@ -46,15 +57,21 @@ public class CheckWorker {
 
             transactions.executeWithoutResult(status -> {
                 checks.fail(job, errorCode);
-                checks.finishIfDone(job.getCheckId());
+                finishCheck(job.getCheckId());
             });
             return;
         }
 
         transactions.executeWithoutResult(status -> {
             checks.complete(job, results);
-            checks.finishIfDone(job.getCheckId());
+            finishCheck(job.getCheckId());
         });
+    }
+
+    private void finishCheck(Long checkId) {
+        if (checks.finishIfDone(checkId)) {
+            notifications.enqueueCheck(checkId);
+        }
     }
 
     private String errorCode(RuntimeException exception) {
