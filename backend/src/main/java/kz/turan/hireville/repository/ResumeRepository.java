@@ -13,6 +13,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.Lock;
 
 import java.util.Optional;
 
@@ -47,5 +49,12 @@ public interface ResumeRepository
             @Param("id") Long id,
             @Param("ownerId") Long ownerId,
             @Param("candidateName") String candidateName
+    );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select r from ResumeEntity r where r.id = :id and r.ownerId = :ownerId")
+    Optional<ResumeEntity> findOwnedForUpdate(
+            @Param("id") Long id,
+            @Param("ownerId") Long ownerId
     );
 }

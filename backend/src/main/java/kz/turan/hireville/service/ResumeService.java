@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.core.task.TaskRejectedException;
+import kz.turan.hireville.repository.CheckRepository;
 
 import java.io.IOException;
 import java.time.Instant;
@@ -39,6 +40,7 @@ public class ResumeService {
     private static final long MAX_FILE_BYTES = 5L * 1024 * 1024;
 
     private final ResumeMetadataService resumeMetadataService;
+    private final CheckRepository checkRepository;
 
     private static final Map<String, String> SORT_FIELDS = Map.of(
             "candidateName", "candidateName",
@@ -49,6 +51,8 @@ public class ResumeService {
 
     private final ResumeRepository resumeRepository;
     private final ResumeTextExtractor textExtractor;
+
+
 
     public ResumeDTO.UploadResponse upload(Long ownerId, List<MultipartFile> files) {
         if (files.isEmpty() || files.size() > MAX_FILES) {
@@ -223,6 +227,13 @@ public class ResumeService {
 
     @Transactional
     public void delete(Long ownerId, Long id) {
+        resumeRepository.findOwnedForUpdate(id, ownerId).orElseThrow(this::notFound);
+
+        if (checkRepository.isResumeInActiveCheck(id)) {
+            throw new ResumeApiException(HttpStatus.CONFLICT, "RESUME_IN_ACTIVE_CHECK",
+                    "Резюме участвует в активной проверке");
+        }
+
         if (resumeRepository.deleteOwned(id, ownerId) == 0) {
             throw notFound();
         }
@@ -253,6 +264,8 @@ public class ResumeService {
                 resume.getResumeText()
         );
     }
+
+
 
     private static String fileName(MultipartFile file) {
         String original = file.getOriginalFilename();
