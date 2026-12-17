@@ -1,1 +1,16 @@
 ~$*
+*.7z
+*.zip
+cloudflared.exe
+*.pyc
+runtime/
+.env
+.env.local
+**/.venv/
+**/__pycache__/
+**/node_modules/
+**/.gradle/
+**/.idea/
+**/build/
+**/dist/
+**/.vercel/

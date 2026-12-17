@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from typing import Any
 
 import httpx
@@ -96,6 +97,9 @@ def _extract_json_object(raw_text: str) -> dict[str, Any]:
 
 
 async def _call_ollama_json(system_prompt: str, user_payload: dict[str, Any]) -> dict[str, Any]:
+    if os.getenv("AI_MODE", "ollama") == "mock":
+        from mock_model import analyze
+        return analyze(user_payload)
     url = f"{OLLAMA_BASE_URL}/api/chat"
     payload = {
         "model": OLLAMA_MODEL,
@@ -172,12 +176,11 @@ def _normalize_quote(quote: Any, resume_text: str) -> str | None:
         return None
     if q in resume_text:
         return q
-    # Мягкая проверка по нормализованным пробелам
-    compact_resume = " ".join(resume_text.split())
-    compact_q = " ".join(q.split())
-    if compact_q in compact_resume:
-        return compact_q
-    return None
+    # Java проверяет дословное вхождение. Сохраняем исходные пробелы и переносы.
+    pattern = r"\s+".join(re.escape(word) for word in q.split())
+    match = re.search(pattern, resume_text)
+    return match.group(0) if match else None
+
 
 
 @app.post("/internal/resume-metadata", response_model=ResumeMetadataResponse)
@@ -217,10 +220,11 @@ async def extract_resume_metadata(req: ResumeMetadataRequest):
         return ResumeMetadataResponse(candidateName=None)
 
     # Проверяем, что имя реально присутствует в тексте резюме
-    if cleaned_name.lower() not in req.resumeText.lower():
+    match = re.search(re.escape(cleaned_name), req.resumeText, re.IGNORECASE)
+    if not match:
         return ResumeMetadataResponse(candidateName=None)
 
-    return ResumeMetadataResponse(candidateName=cleaned_name)
+    return ResumeMetadataResponse(candidateName=match.group(0))
 
 
 @app.post("/internal/evaluations", response_model=EvaluationResponse)
